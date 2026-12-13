@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Business Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Local<span>Connect</span></div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#business">Businesses</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Local Businesses Near You</h1>
+        <p>Explore local shops, products, services and special offers.</p>
+        <a href="#business" class="btn">Explore Businesses</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About LocalConnect</h2>
+        <p>
+            LocalConnect helps customers discover local businesses
+            and provides business owners with a platform to promote
+            their products and services.
+        </p>
+    </section>
+
+    <section id="business" class="business">
+        <h2>Explore Our Portal</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Discover Businesses</h3>
+                <p>Find local shops and services easily.</p>
+            </div>
+            <div class="card">
+                <h3>Explore Products</h3>
+                <p>View products and available offers.</p>
+            </div>
+            <div class="card">
+                <h3>Market Analysis</h3>
+                <p>Understand customer interest and business performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>LocalConnect | Local Business Promotion Portal</p>
+        <p>Developed as a III Semester CSD Mini Project</p>
+    </footer>
+
+</body>
+</html>
