@@ -76,8 +76,15 @@ py app.py
 
 5. Open your browser and visit:
 
-```text
-https://local-business-promotion-portal.onrender.com
+```## Live Website
+
+**LocalConnect – Local Business Promotion and Market Analysis Portal**
+
+Visit our deployed website:
+
+[https://local-business-promotion-portal.onrender.com](https://local-business-promotion-portal.onrender.com)
+
+
 ```
 
 ### Future Enhancements
