@@ -76,7 +76,8 @@ py app.py
 
 5. Open your browser and visit:
 
-```## Live Website
+```
+## Live Website
 
 **LocalConnect – Local Business Promotion and Market Analysis Portal**
 
