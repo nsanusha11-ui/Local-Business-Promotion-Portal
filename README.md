@@ -1,24 +1,41 @@
-
 # LocalConnect
+
 ## Local Business Promotion and Market Analysis Portal
 
+### 🌐 Live Website
+
+**Visit the deployed application:**
+
+[🚀 Open LocalConnect – Live Website](https://local-business-promotion-portal.onrender.com)
+
+**Source Code:** [GitHub Repository](https://github.com/nsanusha11-ui/Local-Business-Promotion-Portal)
+
+**Hosting Platform:** Render
+
+---
+
 ### Project Overview
+
 LocalConnect is a web-based platform designed to help local businesses promote their products and services. It allows customers to discover local businesses and provides business owners with a simple way to manage their business information.
 
 ### Objectives
+
 - Promote local businesses through an online platform.
 - Help customers discover local shops and services.
 - Provide separate access for customers and business owners.
 - Store user and business information securely.
 
 ### Technologies Used
+
 - Frontend: HTML, CSS
 - Backend: Python Flask
 - Database: SQLite
 - Programming Language: Python
 - Version Control: Git and GitHub
+- Deployment: Render
 
 ### Main Features
+
 1. User Registration
 2. Customer Login
 3. Business Owner Login
@@ -30,6 +47,7 @@ LocalConnect is a web-based platform designed to help local businesses promote t
 9. SQLite Database Integration
 
 ### Project Structure
+
 ```text
 Local-Business-Promotion-Portal/
 │
@@ -54,38 +72,44 @@ Local-Business-Promotion-Portal/
 
 ### Installation and Execution
 
-1. Clone the repository:
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/nsanusha11-ui/Local-Business-Promotion-Portal.git
 ```
 
-2. Open the project folder.
+**2. Open the project folder**
 
-3. Install dependencies:
+```bash
+cd Local-Business-Promotion-Portal
+```
+
+**3. Install dependencies**
 
 ```bash
 py -m pip install -r requirements.txt
 ```
 
-4. Run the application:
+**4. Run the application**
 
 ```bash
 py app.py
 ```
 
-5. Open your browser and visit:
+**5. Open your browser and visit**
 
+```text
+http://127.0.0.1:5000/
 ```
-## Live Website
 
-**LocalConnect – Local Business Promotion and Market Analysis Portal**
+### Deployment
 
-Visit our deployed website:
+The project is deployed using Render.
 
-https://local-business-promotion-portal.onrender.com?utm_source=chatgpt.com
+**Live Website:** https://local-business-promotion-portal.onrender.com
 
 ### Future Enhancements
+
 - Product and service management.
 - Customer enquiries.
 - Search and filter businesses.
@@ -93,6 +117,12 @@ https://local-business-promotion-portal.onrender.com?utm_source=chatgpt.com
 - Market analysis dashboard.
 
 ### Project Details
-Course: Computer Science and Design  
-Semester: III Semester  
-Project Type: Mini Project
+
+- **Course:** Project Management with Git
+- **Branch:** Computer Science and Design
+- **Semester:** III Semester
+- **Project Type:** Mini Project
+
+---
+
+**LocalConnect – Connecting Customers with Local Businesses.**
