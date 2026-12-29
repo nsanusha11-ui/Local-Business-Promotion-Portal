@@ -1,8 +1,9 @@
 
+import os
 import sqlite3
-from werkzeug.security import generate_password_hash
 
-DATABASE = "database.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, 'database.db')
 
 
 def create_database():
@@ -20,8 +21,3 @@ def create_database():
 
     conn.commit()
     conn.close()
-
-
-if __name__ == "__main__":
-    create_database()
-    print("Database created successfully!")
