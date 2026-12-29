@@ -82,10 +82,7 @@ py app.py
 
 Visit our deployed website:
 
-[https://local-business-promotion-portal.onrender.com](https://local-business-promotion-portal.onrender.com)
-
-
-```
+https://local-business-promotion-portal.onrender.com?utm_source=chatgpt.com
 
 ### Future Enhancements
 - Product and service management.
