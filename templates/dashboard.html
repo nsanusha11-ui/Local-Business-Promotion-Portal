@@ -5,40 +5,154 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - LocalConnect</title>
+
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
-            background: #f1f5f2;
-            margin: 0;
-            padding: 30px;
-            text-align: center;
         }
-        .container {
+
+        body {
+            margin: 0;
+            background: #f3f8f4;
+            color: #294735;
+        }
+
+        header {
             background: white;
-            max-width: 650px;
-            margin: 50px auto;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        header h2 {
+            color: #23834b;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            color: #23834b;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 50px 7%;
+        }
+
+        .welcome {
+            background: #e3f3e7;
             padding: 35px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px #0002;
+            margin-bottom: 35px;
         }
-        h1 { color: #28745b; }
-        a {
+
+        .welcome h1 {
+            color: #1c5935;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .card h3 {
+            color: #23834b;
+        }
+
+        .card p {
+            color: #657369;
+            line-height: 1.5;
+        }
+
+        .card a {
             display: inline-block;
-            margin-top: 20px;
-            padding: 12px 22px;
-            background: #28745b;
+            margin-top: 12px;
+            background: #23834b;
             color: white;
-            text-decoration: none;
+            padding: 10px 16px;
             border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .logout {
+            background: #b84b4b;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #657369;
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
+
+<header>
+    <h2>LocalConnect</h2>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
         <h1>Welcome to LocalConnect!</h1>
-        <p>You have successfully logged in.</p>
-        <p>Discover and explore local businesses.</p>
-        <a href="{{ url_for('logout') }}">Logout</a>
+
+        <p>
+            Hello, {{ session.get('name', 'User') }}!
+        </p>
+
+        <p>
+            Discover local businesses and explore our platform.
+        </p>
     </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Explore Businesses</h3>
+            <p>Discover local shops, services and businesses.</p>
+            <a href="{{ url_for('home') }}">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>Business Promotion</h3>
+            <p>Learn how local businesses can promote their services.</p>
+            <a href="{{ url_for('home') }}#features">View Features</a>
+        </div>
+
+        <div class="card">
+            <h3>About LocalConnect</h3>
+            <p>Learn more about our platform and its purpose.</p>
+            <a href="{{ url_for('home') }}#about">Learn More</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 LocalConnect. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
