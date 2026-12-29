@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>LocalConnect | Discover Local Businesses</title>
+    <title>LocalConnect - Local Business Portal</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
 
         html {
@@ -19,250 +19,210 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f7faf8;
-            color: #263b32;
-            line-height: 1.6;
+            background: #f7faf7;
+            color: #263b2d;
         }
 
-        /* Navigation */
-        nav {
-            background: #ffffff;
-            padding: 17px 7%;
+        header {
+            background: white;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px #00000010;
-            flex-wrap: wrap;
-            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .logo {
             font-size: 25px;
             font-weight: bold;
-            color: #267653;
+            color: #23834b;
             text-decoration: none;
         }
 
-        .nav-links {
+        nav {
             display: flex;
             align-items: center;
             gap: 22px;
             flex-wrap: wrap;
         }
 
-        .nav-links a {
-            color: #344b40;
+        nav a {
             text-decoration: none;
-            font-size: 14px;
+            color: #344b3b;
             font-weight: 600;
         }
 
-        .nav-links a:hover {
-            color: #267653;
+        nav a:hover {
+            color: #23834b;
         }
 
         .nav-button {
-            background: #267653;
-            color: white !important;
-            padding: 9px 17px;
+            background: #23834b;
+            color: white;
+            padding: 10px 18px;
             border-radius: 6px;
         }
 
-        .register-button {
-            background: #e7f2eb;
-            color: #267653 !important;
-            padding: 9px 17px;
-            border-radius: 6px;
-        }
-
-        /* Hero section */
         .hero {
-            min-height: 490px;
+            min-height: 510px;
             padding: 90px 8%;
             display: flex;
             align-items: center;
-            background: linear-gradient(120deg, #e4f2e9, #f5f8ed);
+            background: linear-gradient(120deg, #e6f5e9, #f7faf7);
         }
 
         .hero-content {
-            max-width: 750px;
-        }
-
-        .tagline {
-            color: #267653;
-            font-weight: bold;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
+            max-width: 650px;
         }
 
         .hero h1 {
             font-size: 48px;
             line-height: 1.2;
-            color: #234b37;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            color: #1c5935;
         }
 
         .hero p {
-            font-size: 17px;
-            color: #596c60;
-            max-width: 620px;
-            margin-bottom: 28px;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #526457;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .primary-button,
         .secondary-button {
             display: inline-block;
-            padding: 13px 23px;
-            border-radius: 6px;
             text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 7px;
             font-weight: bold;
-            margin: 5px 8px 5px 0;
         }
 
         .primary-button {
-            background: #267653;
+            background: #23834b;
             color: white;
         }
 
         .secondary-button {
             background: white;
-            color: #267653;
-            border: 1px solid #267653;
+            color: #23834b;
+            border: 1px solid #23834b;
         }
 
-        /* General sections */
+        .primary-button:hover {
+            background: #176638;
+        }
+
+        .secondary-button:hover {
+            background: #e6f5e9;
+        }
+
         section {
-            padding: 65px 8%;
+            padding: 70px 8%;
         }
 
-        .section-heading {
+        .section-title {
             text-align: center;
-            margin-bottom: 35px;
+            color: #1c5935;
+            font-size: 32px;
+            margin-bottom: 15px;
         }
 
-        .section-heading h2 {
-            font-size: 30px;
-            color: #234b37;
-            margin-bottom: 10px;
+        .section-description {
+            text-align: center;
+            color: #66756a;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
         }
 
-        .section-heading p {
-            color: #718078;
-        }
-
-        /* Features */
         .features {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 25px;
         }
 
         .feature-card {
             background: white;
-            padding: 28px 23px;
+            padding: 30px 24px;
             border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             text-align: center;
-            box-shadow: 0 3px 15px #00000009;
-            border: 1px solid #edf1ed;
-        }
-
-        .feature-icon {
-            font-size: 35px;
-            margin-bottom: 12px;
         }
 
         .feature-card h3 {
-            color: #267653;
-            margin-bottom: 10px;
+            color: #23834b;
+            margin-bottom: 15px;
+            font-size: 21px;
         }
 
         .feature-card p {
-            color: #718078;
-            font-size: 14px;
+            color: #657369;
+            line-height: 1.6;
         }
 
-        /* About */
         .about {
-            background: #edf5ef;
+            background: #eaf5ec;
             text-align: center;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: auto;
-        }
-
-        .about h2 {
-            color: #234b37;
-            font-size: 30px;
-            margin-bottom: 18px;
         }
 
         .about p {
-            color: #596c60;
-            margin-bottom: 15px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.8;
+            color: #526457;
+            font-size: 17px;
         }
 
-        /* Call to action */
         .cta {
             text-align: center;
-            background: #ffffff;
+            background: white;
         }
 
         .cta h2 {
-            color: #234b37;
-            font-size: 29px;
-            margin-bottom: 12px;
+            color: #1c5935;
+            font-size: 30px;
+            margin-bottom: 15px;
         }
 
         .cta p {
-            color: #718078;
-            margin-bottom: 23px;
+            color: #657369;
+            margin-bottom: 25px;
         }
 
-        /* Footer */
         footer {
-            background: #234b37;
+            background: #1c5935;
             color: white;
             text-align: center;
-            padding: 25px 15px;
+            padding: 25px;
         }
 
-        footer p {
-            font-size: 14px;
-        }
-
-        /* Responsive design */
-        @media (max-width: 800px) {
-            .features {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 36px;
+        @media(max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
             }
 
             nav {
                 justify-content: center;
-            }
-
-            .nav-links {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                padding: 65px 7%;
+                gap: 14px;
             }
 
             .hero h1 {
-                font-size: 31px;
+                font-size: 35px;
             }
 
-            section {
-                padding: 45px 7%;
+            .features {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -270,241 +230,152 @@
 
 <body>
 
-    <!-- Navigation -->
+<header>
+    <a href="{{ url_for('home') }}" class="logo">LocalConnect</a>
+
     <nav>
-        <a href="{{ url_for('home') }}" class="logo">
-            LocalConnect
-        </a>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('home') }}#features">Features</a>
+        <a href="{{ url_for('home') }}#about">About</a>
 
-        <div class="nav-links">
-
-            <a href="{{ url_for('home') }}">Home</a>
-
-            <a href="#features">Features</a>
-
-            <a href="#about">About</a>
-
-            {% if session.get('user_id') %}
-
-                <a href="{{ url_for('dashboard') }}">Dashboard</a>
-
-                <a href="{{ url_for('logout') }}" class="nav-button">
-                    Logout
-                </a>
-
-            {% else %}
-
-                <a href="{{ url_for('login') }}">Login</a>
-
-                <a href="{{ url_for('register') }}"
-                   class="register-button">
-                    Register
-                </a>
-
-            {% endif %}
-
-        </div>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="nav-button">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-button">Register</a>
+        {% endif %}
     </nav>
+</header>
 
+<main>
 
-    <!-- Hero section -->
-    <header class="hero">
+    <div class="hero">
         <div class="hero-content">
+            <h1>Discover and Support Local Businesses</h1>
 
-            <div class="tagline">
-                CONNECTING COMMUNITIES, SUPPORTING LOCAL GROWTH
+            <p>
+                LocalConnect is a platform that connects customers
+                with local businesses. Discover nearby services,
+                explore business offers and support your local community.
+            </p>
+
+            <div class="buttons">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}"
+                       class="primary-button">Go to Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}"
+                       class="primary-button">Explore Local Businesses</a>
+
+                    <a href="{{ url_for('register') }}"
+                       class="secondary-button">Join LocalConnect</a>
+                {% endif %}
             </div>
-
-            <h1>
-                Discover Local Businesses,
-                Support Local Communities
-            </h1>
-
-            <p>
-                LocalConnect is a platform that helps customers
-                discover nearby businesses and allows local
-                business owners to promote their products and services.
-            </p>
-
-            <a href="{{ url_for('login') }}"
-               class="primary-button">
-                Explore Local Businesses
-            </a>
-
-            {% if not session.get('user_id') %}
-
-                <a href="{{ url_for('register') }}"
-                   class="secondary-button">
-                    Join LocalConnect
-                </a>
-
-            {% else %}
-
-                <a href="{{ url_for('dashboard') }}"
-                   class="secondary-button">
-                    Go to Dashboard
-                </a>
-
-            {% endif %}
-
         </div>
-    </header>
+    </div>
 
-
-    <!-- Features -->
     <section id="features">
+        <h2 class="section-title">Our Features</h2>
 
-        <div class="section-heading">
-            <h2>What LocalConnect Offers</h2>
-
-            <p>
-                Bringing customers and local business owners together.
-            </p>
-        </div>
+        <p class="section-description">
+            Everything you need to discover and promote local businesses
+            in one place.
+        </p>
 
         <div class="features">
 
             <div class="feature-card">
-                <div class="feature-icon">🏪</div>
-
-                <h3>Discover Businesses</h3>
-
+                <h3>Business Discovery</h3>
                 <p>
-                    Find local businesses, explore categories
-                    and learn about products and services.
+                    Find local shops, services and businesses
+                    through one convenient platform.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">📢</div>
-
-                <h3>Promote Your Business</h3>
-
+                <h3>Business Promotion</h3>
                 <p>
-                    Give local business owners a platform to
-                    share their business information and offers.
+                    Help business owners present their services,
+                    descriptions and special offers.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">📊</div>
-
                 <h3>Market Analysis</h3>
-
                 <p>
-                    Support business insights through
-                    category, listing and market statistics.
+                    Organize business information and understand
+                    local business categories and listings.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">💬</div>
-
-                <h3>Customer Enquiries</h3>
-
+                <h3>Customer Connection</h3>
                 <p>
-                    Help customers communicate with businesses
-                    through enquiry management.
+                    Make it easier for customers to discover
+                    and contact local businesses.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">🤝</div>
+                <h3>Easy Access</h3>
+                <p>
+                    Access business information through a
+                    simple and user-friendly interface.
+                </p>
+            </div>
 
+            <div class="feature-card">
                 <h3>Community Support</h3>
-
                 <p>
-                    Encourage people to discover and support
-                    businesses in their communities.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔐</div>
-
-                <h3>Account Management</h3>
-
-                <p>
-                    Provide separate account roles for customers,
-                    business owners and administrators.
+                    Encourage people to explore and support
+                    businesses in their local community.
                 </p>
             </div>
 
         </div>
     </section>
 
+    <section id="about" class="about">
+        <h2 class="section-title">About LocalConnect</h2>
 
-    <!-- About -->
-    <section class="about" id="about">
-
-        <div class="about-content">
-
-            <h2>About LocalConnect</h2>
-
-            <p>
-                LocalConnect is a Local Business Promotion and
-                Market Analysis Portal designed to connect
-                customers with local businesses.
-            </p>
-
-            <p>
-                The platform aims to improve the visibility of
-                small businesses, encourage local shopping
-                and support community economic development.
-            </p>
-
-            <p>
-                By bringing business information together in
-                one place, LocalConnect aims to make local
-                business discovery easier and more convenient.
-            </p>
-
-        </div>
-
+        <p>
+            LocalConnect is a Local Business Promotion and Market
+            Analysis Portal designed to bridge the gap between
+            customers and local business owners. It provides a
+            digital platform to showcase businesses, improve
+            visibility and support local economic growth.
+        </p>
     </section>
 
-
-    <!-- Call to action -->
     <section class="cta">
-
         <h2>Be Part of LocalConnect</h2>
 
         <p>
-            Join the platform and support local businesses
-            in your community.
+            Discover local businesses or promote your own business
+            through our platform.
         </p>
 
-        {% if not session.get('user_id') %}
+        <div class="buttons" style="justify-content:center;">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}"
+                   class="primary-button">Open Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('register') }}"
+                   class="primary-button">Get Started</a>
 
-            <a href="{{ url_for('register') }}"
-               class="primary-button">
-                Create Your Account
-            </a>
-
-            <a href="{{ url_for('login') }}"
-               class="secondary-button">
-                Login
-            </a>
-
-        {% else %}
-
-            <a href="{{ url_for('dashboard') }}"
-               class="primary-button">
-                Visit Dashboard
-            </a>
-
-        {% endif %}
-
+                <a href="{{ url_for('login') }}"
+                   class="secondary-button">Login</a>
+            {% endif %}
+        </div>
     </section>
 
+</main>
 
-    <!-- Footer -->
-    <footer>
-        <p>
-            © 2026 LocalConnect.
-            Local Business Promotion and Market Analysis Portal.
-        </p>
-    </footer>
+<footer>
+    <p>© 2026 LocalConnect. All Rights Reserved.</p>
+    <p>Connecting Customers with Local Businesses.</p>
+</footer>
 
 </body>
 </html>
